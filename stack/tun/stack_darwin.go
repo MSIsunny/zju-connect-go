@@ -59,8 +59,10 @@ func (s *Stack) AddRoute(target string) error {
 		return err
 	}
 
+	s.endpoint.configMu.Lock()
 	s.endpoint.ipSetBuilder.AddPrefix(netaddr.MustParseIPPrefix(target))
 	s.endpoint.ipSet, _ = s.endpoint.ipSetBuilder.IPSet()
+	s.endpoint.configMu.Unlock()
 
 	return nil
 }
@@ -95,6 +97,7 @@ func NewStack(vpnClient client.Client, dnsHijack, fakeIP bool, ipResources []cli
 		client: vpnClient,
 	}
 	s.endpoint.ipSetBuilder = netaddr.IPSetBuilder{}
+	s.endpoint.ipSet, _ = s.endpoint.ipSetBuilder.IPSet()
 
 	s.endpoint.ip, err = vpnClient.IP()
 	if err != nil {

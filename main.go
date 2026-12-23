@@ -311,7 +311,7 @@ func main() {
 				log.Printf("Add route to %s", prefix.String())
 				_ = vpnTUNStack.AddRoute(prefix.String())
 			}
-		} else if !conf.AddRoute && !conf.DisableZJUConfig && conf.Protocol == "easyconnect" {
+		} else if !conf.AddRoute && !conf.DisableZJUConfig {
 			log.Println("Add route to 10.0.0.0/8")
 			_ = vpnTUNStack.AddRoute("10.0.0.0/8")
 		}
